@@ -1,0 +1,181 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background: linear-gradient(180deg, #041629, #0b3c5d);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+  overflow: hidden;
+}
+
+/* СНЕГ */
+.snow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.snow span {
+  position: absolute;
+  top: -10px;
+  width: 6px;
+  height: 6px;
+  background: white;
+  border-radius: 50%;
+  opacity: 0.8;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh);
+  }
+}
+
+/* СЦЕНА */
+.scene {
+  max-width: 420px;
+  width: 100%;
+  padding: 20px;
+  position: relative;
+  z-index: 2;
+}
+
+/* КАРТОЧКА */
+.card {
+  background: rgba(255,255,255,0.12);
+  border-radius: 20px;
+  padding: 20px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 20px 40px rgba(0,0,0,.4);
+  text-align: center;
+}
+
+/* ЁЛКА */
+.tree {
+  position: absolute;
+  left: 50%;
+  top: -60px;
+  transform: translateX(-50%);
+}
+
+.tree div {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  border-left: 70px solid transparent;
+  border-right: 70px solid transparent;
+}
+
+.t1 { border-bottom: 90px solid #0f7a3c; top: 0; }
+.t2 { border-bottom: 100px solid #12914a; top: 40px; }
+.t3 { border-bottom: 110px solid #17a858; top: 90px; }
+
+.trunk {
+  width: 30px;
+  height: 40px;
+  background: #6b3e1e;
+  border-radius: 4px;
+  margin: 190px auto 0;
+}
+
+.star {
+  position: absolute;
+  top: -25px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 28px;
+}
+
+/* ГИРЛЯНДА */
+.lights {
+  position: absolute;
+  top: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+}
+
+.light {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  animation: blink 2s infinite;
+}
+
+.red { background: red; animation-delay: 0s; }
+.yellow { background: yellow; animation-delay: .5s; }
+.blue { background: cyan; animation-delay: 1s; }
+.green { background: lime; animation-delay: 1.5s; }
+
+@keyframes blink {
+  0%, 100% { opacity: .3; }
+  50% { opacity: 1; }
+}
+
+/* ЯЩИК */
+.crate {
+  margin-top: 16px;
+  background: #8b5a2b;
+  border-radius: 8px;
+  padding: 10px;
+  box-shadow: inset 0 0 0 3px #6f431f;
+}
+
+.oranges, .cucumbers, .mushrooms {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.orange {
+  width: 26px;
+  height: 26px;
+  background: radial-gradient(circle at 30% 30%, #ffd27d, #ff8c00);
+  border-radius: 50%;
+}
+
+.cucumber {
+  width: 34px;
+  height: 10px;
+  background: linear-gradient(90deg, #1f8f3a, #3cb371);
+  border-radius: 10px;
+}
+
+.mushroom {
+  position: relative;
+  width: 18px;
+  height: 16px;
+  background: #b33;
+  border-radius: 50% 50% 40% 40%;
+}
+
+.mushroom::after {
+  content: "";
+  position: absolute;
+  bottom: -8px;
+  left: 5px;
+  width: 8px;
+  height: 10px;
+  background: #f5deb3;
+  border-radius: 4px;
+}
+
+/* ТЕКСТ */
+h1 { font-size: 26px; }
+p { font-size: 17px; line-height: 1.5; }
+
+footer {
+  margin-top: 12px;
+  font-size: 14px;
+  opacity: .8;
+}
